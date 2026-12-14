@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edvora — تسجيل الدخول</title>
+<link rel="icon" href="assets/logo.svg">
+<script>try{var t=localStorage.getItem('edv-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-auth>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="sec alt full"><div class="auth panel" data-lenis-prevent>
+  <h1 id="auth-title"></h1><p class="muted" data-i18n="authSub"></p>
+  <div class="tabs" role="group"><button data-i18n="login" type="button" data-mode="login"></button><button data-i18n="signup" type="button" data-mode="register"></button></div>
+  <div class="tabs methods" role="group"><button data-i18n="tabPhone" type="button" data-method="phone"></button><button data-i18n="tabEmail" type="button" data-method="email"></button></div>
+
+  <form id="phone-form" novalidate>
+    <label id="pname-row"><span data-i18n="fName"></span><input name="name" autocomplete="name" maxlength="90"></label>
+    <div id="step-phone">
+      <label><span data-i18n="phoneL"></span>
+        <div class="phone-row" dir="ltr">
+          <select name="cc" aria-label="Country code"><option value="968">🇴🇲 +968</option><option value="966">🇸🇦 +966</option><option value="971">🇦🇪 +971</option><option value="974">🇶🇦 +974</option><option value="965">🇰🇼 +965</option><option value="973">🇧🇭 +973</option></select>
+          <input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="91234567" maxlength="15" dir="ltr">
+        </div><small data-i18n="phoneHint"></small></label>
+    </div>
+    <div id="step-code" hidden>
+      <p class="muted" id="code-to"></p>
+      <label><span data-i18n="codeL"></span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" class="otp" placeholder="••••••"></label>
+    </div>
+    <p class="error" id="phone-err" role="alert"></p>
+    <button class="btn" type="submit" id="phone-submit"></button>
+    <div class="row between" id="code-actions" hidden><button class="linkbtn" type="button" id="resend" data-i18n="resend"></button><button class="linkbtn" type="button" id="change-num" data-i18n="changeNum"></button></div>
+    <p class="muted small" data-i18n="phoneNote"></p>
+    <div id="recaptcha"></div>
+  </form>
+
+  <form id="auth-form" novalidate hidden>
+    <label id="name-row"><span data-i18n="fName"></span><input name="name" autocomplete="name" maxlength="90"></label>
+    <label><span data-i18n="fEmail"></span><input name="email" type="email" autocomplete="email" required dir="ltr"></label>
+    <label><span data-i18n="password"></span><input name="password" type="password" required minlength="6" dir="ltr"><small data-i18n="passHint"></small></label>
+    <label class="check"><input type="checkbox" id="show-pass"><span data-i18n="showPass"></span></label>
+    <p class="error" id="auth-err" role="alert"></p>
+    <button class="btn" type="submit" id="auth-submit"></button>
+    <button class="linkbtn" data-i18n="forgot" type="button" id="forgot"></button>
+  </form>
+  <div class="or"><span data-i18n="or"></span></div>
+  <button class="btn ghost" data-i18n="google" type="button" id="google"></button>
+</div></section>
+</main>
+
+<script defer src="js/vendor-loader.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script defer src="js/firebase-config.js"></script>
+<script defer src="js/site-config.js"></script>
+<script defer src="js/i18n.js"></script>
+<script defer src="js/core.js"></script>
+<script defer src="js/login.js"></script>
+</body>
+</html>

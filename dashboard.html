@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edvora — فواتيري</title>
+<link rel="icon" href="assets/logo.svg">
+<script>try{var t=localStorage.getItem('edv-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-protected>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header id="site-header"></header>
+<main id="main">
+
+<div class="wrap app">
+  <div class="apphead"><div><h1 id="hello"></h1><p class="muted" data-i18n="sOverview"></p></div><div class="row"><a class="btn" data-i18n="ctaConvert" href="convert.html"></a><button class="btn ghost" data-i18n="addSample" id="add-sample" type="button"></button><button class="btn ghost" data-i18n="delSample" id="del-sample" type="button" hidden></button></div></div>
+  <div class="stats"><div class="panel stat"><span data-i18n="sumCount"></span><strong id="s-count">—</strong></div><div class="panel stat"><span data-i18n="sumTotal"></span><strong id="s-total">—</strong></div><div class="panel stat"><span data-i18n="sumMonth"></span><strong id="s-month">—</strong></div></div>
+  <div class="two top">
+    <div class="panel"><h2 class="h3" data-i18n="spendTitle"></h2><div id="bars" class="bars"></div></div>
+    <div class="panel"><h2 class="h3" data-i18n="latest"></h2><ul id="latest" class="list"></ul></div>
+  </div>
+  <div class="panel"><h2 class="h3" data-i18n="allInv"></h2>
+    <div class="filters">
+      <label><span data-i18n="searchL"></span><input id="q" type="search"></label>
+      <label><span data-i18n="storeL"></span><select id="f-store"></select></label>
+      <label><span data-i18n="fromL"></span><input id="from" type="date"></label>
+      <label><span data-i18n="toL"></span><input id="to" type="date"></label>
+      <button class="btn ghost" data-i18n="reset" id="reset" type="button"></button>
+    </div>
+    <p class="muted" id="count" aria-live="polite"></p>
+    <ul id="rows" class="list"></ul>
+  </div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script defer src="js/vendor-loader.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script defer src="js/firebase-config.js"></script>
+<script defer src="js/site-config.js"></script>
+<script defer src="js/i18n.js"></script>
+<script defer src="js/core.js"></script>
+<script defer src="js/dashboard.js"></script>
+</body>
+</html>

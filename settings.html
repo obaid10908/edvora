@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edvora — إعدادات الحساب</title>
+<link rel="icon" href="assets/logo.svg">
+<script>try{var t=localStorage.getItem('edv-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-protected>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header id="site-header"></header>
+<main id="main">
+
+<div class="wrap app narrow"><div class="apphead"><h1 data-i18n="nSettings"></h1></div>
+<form id="set-form" class="panel">
+  <h2 class="h3" data-i18n="setProfile"></h2>
+  <label><span data-i18n="fName"></span><input name="name" maxlength="90" required></label>
+  <label><span data-i18n="fEmail"></span><input name="email" type="email" readonly dir="ltr"></label>
+  <label><span data-i18n="phone"></span><input name="phone" type="tel" maxlength="30" dir="ltr" autocomplete="tel"></label>
+  <fieldset><legend data-i18n="prefs"></legend><label class="check"><input type="checkbox" role="switch" name="n1"><span data-i18n="n1"></span></label><label class="check"><input type="checkbox" role="switch" name="n2"><span data-i18n="n2"></span></label><label class="check"><input type="checkbox" role="switch" name="n3"><span data-i18n="n3"></span></label><p class="muted" data-i18n="prefsNote"></p></fieldset>
+  <div class="row"><button class="btn" data-i18n="saveChanges" type="submit"></button><button class="btn ghost" data-i18n="changePass" type="button" id="reset-pass"></button><button class="btn ghost" data-i18n="logout" type="button" data-act="logout"></button></div>
+</form></div>
+</main>
+<footer id="site-footer"></footer>
+<script defer src="js/vendor-loader.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script defer src="js/firebase-config.js"></script>
+<script defer src="js/site-config.js"></script>
+<script defer src="js/i18n.js"></script>
+<script defer src="js/core.js"></script>
+<script defer src="js/settings.js"></script>
+</body>
+</html>

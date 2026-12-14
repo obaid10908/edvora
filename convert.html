@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edvora — تحويل فاتورة ورقية</title>
+<link rel="icon" href="assets/logo.svg">
+<script>try{var t=localStorage.getItem('edv-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-protected>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header id="site-header"></header>
+<main id="main">
+
+<div class="wrap app">
+  <div class="apphead"><div><h1 data-i18n="cvTitle"></h1><p class="muted" data-i18n="cvSub"></p></div></div>
+  <div class="two top">
+    <div class="panel">
+      <div id="drop" class="drop">
+        <div id="drop-empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><p data-i18n="drop"></p></div>
+        <div id="preview" hidden><img id="pimg" alt=""><canvas id="pfx"></canvas><span class="pline" aria-hidden="true"></span></div>
+      </div>
+      <input id="file" type="file" accept="image/*" hidden>
+      <div class="row"><button class="btn" data-i18n="choose" id="choose" type="button"></button><button class="btn ghost" data-i18n="manual" id="manual" type="button"></button></div>
+      <progress id="prog" max="1" value="0" hidden></progress>
+      <p id="status" class="muted" role="status"></p>
+      <details id="raw" hidden><summary data-i18n="rawText"></summary><pre dir="auto"></pre></details>
+    </div>
+    <form id="cv-form" class="panel" hidden novalidate>
+      <h2 class="h3" data-i18n="review"></h2>
+      <label><span data-i18n="fStore"></span><input name="store" required maxlength="80"></label>
+      <div class="cols"><label><span data-i18n="dDate"></span><input name="date" type="date" required></label><label><span data-i18n="dTime"></span><input name="time" type="time"></label></div>
+      <label><span data-i18n="fNo"></span><input name="number" maxlength="40" dir="ltr"></label>
+      <div class="cols"><label><span data-i18n="dPay"></span><select name="payment"><option value="card" data-i18n="pay_card"></option><option value="cash" data-i18n="pay_cash"></option></select></label><label><span data-i18n="vatL"></span><input name="vatRate" type="number" min="0" max="50" step="0.1" value="5"></label></div>
+      <fieldset><legend data-i18n="items"></legend><div id="items"></div><button class="linkbtn" data-i18n="addItem" id="add-item" type="button"></button></fieldset>
+      <label><span data-i18n="totalL"></span><input name="total" type="number" min="0" step="0.001" required dir="ltr"></label>
+      <p class="warntext" id="mismatch" role="status"></p><p class="error" id="cv-err" role="alert"></p>
+      <button class="btn" type="submit" id="save"></button>
+    </form>
+  </div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script defer src="js/vendor-loader.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script defer src="js/firebase-config.js"></script>
+<script defer src="js/site-config.js"></script>
+<script defer src="js/i18n.js"></script>
+<script defer src="js/core.js"></script>
+<script defer src="js/convert.js"></script>
+</body>
+</html>
