@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
   const el = { scroll: $('ai-scroll'), msgs: $('ai-msgs'), welcome: $('ai-welcome'), input: $('ai-input'), form: $('ai-form'), err: $('ai-err'), list: $('ai-list'), side: $('ai-side'), scrim: $('ai-scrim') };
 
-  let msgs = [], chatId = null, chats = [], streaming = false, abort = false, curUid;
+  let msgs = [], chatId = null, chats = [], streaming = false, abort = false, curUid, authSeen = false;
   let sdk = null, modelIdx = 0, typed = true, ctx = null, queue = Promise.resolve(), warned = false, lastSend = 0;
   const FV = () => firebase.firestore.FieldValue.serverTimestamp();
   const chatsRef = () => E.db.collection('users').doc(E.user.uid).collection('chats');
@@ -69,11 +69,12 @@ document.addEventListener('DOMContentLoaded', () => {
     $('ai-chips').innerHTML = s.map(k => `<button class="ai-chip" type="button" data-q="${E.esc(E.t(k))}">${ICON_SPARK}<span>${E.esc(E.t(k))}</span></button>`).join('');
   }
   function renderBadge() {
-    const b = $('ai-badge'); b.hidden = false; b.className = 'ai-badge' + (E.user ? ' saved' : '');
+    const b = $('ai-badge'); if (!authSeen) { b.hidden = true; return; } b.hidden = false; b.className = 'ai-badge' + (E.user ? ' saved' : '');
     b.textContent = E.t(E.user ? 'aiBadgeSaved' : 'aiBadgeGuest');
   }
   function renderSide() {
-    const u = !!E.user; $('ai-guest').hidden = u; $('ai-hist').hidden = !u;
+    const u = !!E.user; if (!authSeen) { $('ai-guest').hidden = true; $('ai-hist').hidden = true; return; }
+    $('ai-guest').hidden = u; $('ai-hist').hidden = !u;
     if (!u) return;
     $('ai-empty').hidden = chats.length > 0;
     const f = new Intl.DateTimeFormat(E.lang === 'ar' ? 'ar-OM' : 'en-GB', { day: 'numeric', month: 'short' });
@@ -197,6 +198,20 @@ ${user}`;
     return h;
   }
 
+  /* ---------- Cloudflare Turnstile (مفتاح الموقع في ai-chat.html ← #ts-box[data-sitekey]) ---------- */
+  let tsId = null, tsTok = '', tsErr = false;
+  function tsInit() {
+    const box = $('ts-box'); if (!box || !window.turnstile || tsId !== null) return;
+    try { tsId = turnstile.render(box, { sitekey: box.dataset.sitekey, appearance: 'interaction-only', callback: t => { tsTok = t; tsErr = false; }, 'expired-callback': () => { tsTok = ''; }, 'error-callback': () => { tsErr = true; } }); } catch (e) { tsId = null; }
+  }
+  async function human() {   // يفشل-مفتوحًا إن لم يُحمَّل سكربت Turnstile (حاجب إعلانات/بدون إنترنت)
+    for (let i = 0; i < 60 && !window.turnstile; i++) await new Promise(r => setTimeout(r, 100));
+    if (!window.turnstile) return true; tsInit();
+    for (let i = 0; i < 100 && !tsTok && !tsErr; i++) await new Promise(r => setTimeout(r, 100));
+    const ok = !!tsTok; tsTok = ''; try { turnstile.reset(tsId); } catch (e) {} return ok;
+  }
+  tsInit(); window.addEventListener('load', tsInit);
+
   /* ---------- الإرسال والبث ---------- */
   const clearErr = () => { el.err.textContent = ''; el.msgs.querySelectorAll('.m-err').forEach(n => n.remove()); };
   function setBusy(b) { streaming = b; el.form.classList.toggle('busy', b); $('ai-send').setAttribute('aria-label', E.t(b ? 'aiStop' : 'aiSend')); }
@@ -221,6 +236,7 @@ ${user}`;
     const bub = d.querySelector('.bubble'); let full = '', raf = 0;
     const paint = () => { raf = 0; const st = near(); bub.innerHTML = md(full); bub.classList.add('caret'); if (st) down(); };
     try {
+      if (!(await human())) { const e = new Error('human'); e.kind = 'net'; throw e; }
       const sys = await system(), { M, ai } = await loadSdk(); let done = false, lastErr;
       for (let mi = modelIdx; mi < CFG.models.length && !done && !abort; mi++) {
         for (let t = 0; t < 2 && !done && !abort; t++) {
@@ -275,11 +291,18 @@ ${user}`;
   document.querySelectorAll('#ai-login,#ai-signup').forEach(a => a.addEventListener('click', () => { if (!E.user) saveGuest(); }));
 
   /* ---------- الدخول والخروج ---------- */
-  E.onUser(async u => {
-    const uid = u ? u.uid : null; if (uid === curUid) return; curUid = uid; ctx = null; warned = false;
-    if (u && E.db) { await loadChats(); if (!(await migrateGuest())) { msgs = []; chatId = null; } }
-    else { chatId = null; chats = []; msgs = loadGuest(); }
+  async function sync(u) {
+    const uid = u ? u.uid : null; if (authSeen && uid === curUid) return;
+    authSeen = true; curUid = uid; ctx = null; warned = false; console.info('[Edvora AI] auth:', uid ? 'logged in' : 'guest');
+    try {
+      if (u && E.db) { await loadChats(); if (!(await migrateGuest())) { msgs = []; chatId = null; } }
+      else { chatId = null; chats = []; msgs = loadGuest(); }
+    } catch (e) { console.warn('[Edvora AI] sync', e); }
     renderAll(); if (!/Mobi/i.test(navigator.userAgent)) el.input.focus();
-  });
+  }
+  E.onUser(sync);
+  // احتياط: إن تغيّرت حالة الدخول دون وصول الإشعار (أو عند الرجوع من الكاش) نزامن الحالة من E.user
+  let polls = 0; const iv = setInterval(() => { if (++polls > 60) return clearInterval(iv); if (authSeen && (E.user ? E.user.uid : null) !== curUid) sync(E.user); }, 500);
+  window.addEventListener('pageshow', ev => { if (ev.persisted && authSeen) sync(E.user); });
   renderAll();
 });
