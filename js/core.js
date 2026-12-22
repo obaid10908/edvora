@@ -80,9 +80,18 @@
   function renderFab() {
     if (page === 'ai-chat.html' || document.getElementById('ai-fab')) return;
     if (!document.querySelector('link[href$="css/ai-chat.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/ai-chat.css'; document.head.appendChild(l); }
-    const a = document.createElement('a'); a.id = 'ai-fab'; a.href = 'ai-chat.html'; a.dataset.i18nAria = 'aiFabAria';
+    const a = document.createElement('a'); a.id = 'ai-fab'; a.href = 'ai-chat.html'; a.dataset.i18nAria = 'aiFabAria'; a.setAttribute('aria-controls', 'ai-pop'); a.setAttribute('aria-expanded', 'false');
     a.innerHTML = '<img src="assets/edvora-ai-64.png" width="34" height="34" alt=""><span data-i18n="aiFab"></span>';
-    document.body.appendChild(a);
+    const pop = document.createElement('div'); pop.id = 'ai-pop'; pop.hidden = true; pop.innerHTML = '<iframe title="Edvora AI" allow="clipboard-write"></iframe>';
+    document.body.append(a, pop);
+    const fr = pop.firstChild;
+    const setOpen = o => {   // نفس صفحة ai-chat.html داخل iframe: نفس الحساب ونفس المحادثات في كل الصفحات
+      pop.hidden = !o; a.setAttribute('aria-expanded', String(o)); document.body.classList.toggle('ai-open', o);
+      if (o && !fr.getAttribute('src')) fr.src = 'ai-chat.html?embed=1&from=' + encodeURIComponent(page);
+    };
+    a.addEventListener('click', ev => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return; ev.preventDefault(); setOpen(pop.hidden); });
+    addEventListener('message', ev => { if (ev.origin === location.origin && ev.data && ev.data.edvora === 'close') { setOpen(false); a.focus(); } });
+    addEventListener('keydown', ev => { if (ev.key === 'Escape' && !pop.hidden) setOpen(false); });
   }
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-act]');

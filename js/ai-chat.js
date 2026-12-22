@@ -286,7 +286,13 @@ ${user}`;
   });
   el.list.addEventListener('click', ev => { const o = ev.target.closest('[data-open]'), x = ev.target.closest('[data-del]'); if (x) delChat(x.dataset.del); else if (o) openChat(o.dataset.open); });
   $('ai-new').onclick = newChat; $('ai-menu').onclick = () => drawer(true); $('ai-side-close').onclick = el.scrim.onclick = () => drawer(false);
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') drawer(false); });
+  const EMBED = document.documentElement.classList.contains('embed');
+  if (EMBED) {   // داخل نافذة الصفحات: روابط الدخول تفتح في النافذة الرئيسية وتعود لنفس الصفحة
+    const from = new URLSearchParams(location.search).get('from') || '', nx = /^(dashboard|convert|settings|index)\.html$/.test(from) ? from : 'ai-chat.html';
+    ['ai-login', 'ai-signup'].forEach(id => { const a = $(id); a.target = '_top'; a.href = a.getAttribute('href').replace(/next=[^&]*/, 'next=' + nx); });
+    $('ai-x').onclick = () => parent.postMessage({ edvora: 'close' }, location.origin);
+  }
+  document.addEventListener('keydown', ev => { if (ev.key !== 'Escape') return; if (el.side.classList.contains('open')) drawer(false); else if (EMBED) parent.postMessage({ edvora: 'close' }, location.origin); });
   document.addEventListener('langchange', () => { ctx = null; renderAll(); });
   document.querySelectorAll('#ai-login,#ai-signup').forEach(a => a.addEventListener('click', () => { if (!E.user) saveGuest(); }));
 

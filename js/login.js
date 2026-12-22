@@ -29,7 +29,11 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('langchange', () => { err.textContent = perr.textContent = ''; render(); });
   $('show-pass').onchange = e => form.elements.password.type = e.target.checked ? 'text' : 'password';
 
-  const saveProfile = (u, name, extra) => E.db.collection('users').doc(u.uid).set(Object.assign({ name: name || u.displayName || '', email: u.email || '' }, extra || {}), { merge: true }).catch(e => console.warn(e));
+  // لا ننتظر Firestore أكثر من 2.5 ثانية: إن تأخر أو تعذّر الاتصال به لا يتعطّل الانتقال
+  const saveProfile = (u, name, extra) => Promise.race([
+    E.db.collection('users').doc(u.uid).set(Object.assign({ name: name || u.displayName || '', email: u.email || '' }, extra || {}), { merge: true }).catch(e => console.warn(e)),
+    new Promise(res => setTimeout(res, 2500))
+  ]);
   async function run(fn, out) {
     if (!E.auth) return out.textContent = E.t('fbOff');
     busy = true; out.textContent = ''; setBusy(true);

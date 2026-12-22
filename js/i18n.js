@@ -131,5 +131,5 @@ window.STR = {
   aiErrNet:["تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.","Connection failed. Check your internet and try again."],
   aiErrBlocked:["لا أستطيع الرد على هذا الطلب. جرّب صياغة مختلفة.","I can't respond to that request. Try rephrasing."],
   aiRetry:["إعادة المحاولة","Retry"],aiSaveErr:["تعذّر حفظ المحادثة في حسابك.","Couldn't save the chat to your account."],
-  aiMenu:["المحادثات","Chats"],aiClose:["إغلاق","Close"],aiYou:["أنت","You"],aiTooLong:["الرسالة طويلة جدًا (الحد 2000 حرف).","Message too long (2000 character limit)."],aiWait:["انتظر اكتمال الرد الحالي.","Wait for the current reply to finish."]
+  aiFull:["فتح في صفحة كاملة","Open full page"],aiMenu:["المحادثات","Chats"],aiClose:["إغلاق","Close"],aiYou:["أنت","You"],aiTooLong:["الرسالة طويلة جدًا (الحد 2000 حرف).","Message too long (2000 character limit)."],aiWait:["انتظر اكتمال الرد الحالي.","Wait for the current reply to finish."]
 };
