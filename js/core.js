@@ -14,7 +14,7 @@
   E.name = u => u ? (u.displayName || u.email || u.phoneNumber || '') : '';
   E.r3 = n => Math.round(n * 1000) / 1000;
   E.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  E.err = e => E.t(e && window.STR[e.code] ? e.code : 'genericErr');
+  E.err = e => { console.error(e); if (e && window.STR[e.code]) return E.t(e.code); return E.t('genericErr') + (e && (e.code || e.message) ? ' [' + (e.code || e.message) + ']' : ''); };
 
   const I = E.icon = (d, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const ICON = {
